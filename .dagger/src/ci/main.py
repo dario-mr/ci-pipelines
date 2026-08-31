@@ -72,7 +72,7 @@ class Ci:
   async def coverage_markdown(
       self,
       source: dagger.Directory,
-      base_source: Optional[dagger.Directory] = None,
+      base_source: dagger.Directory | None = None,
       changed_files: str = "",
       with_redis: bool = False,
       with_postgres: bool = False,
