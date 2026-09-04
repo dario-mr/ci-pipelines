@@ -3,7 +3,7 @@ from .containers import build_node_container, build_playwright_container
 
 
 async def node_build(source: dagger.Directory) -> str:
-  container = build_node_container(source).with_exec(["npm", "ci"])
+  container = build_node_container(source).with_exec(["npm", "ci", "--prefer-offline"])
 
   container = _with_standard_node_checks(container)
   await _run_optional_playwright_tests(source)
@@ -51,7 +51,7 @@ async def _run_optional_playwright_tests(source: dagger.Directory) -> str:
 
   container = (
     build_playwright_container(source)
-    .with_exec(["npm", "ci"])
+    .with_exec(["npm", "ci", "--prefer-offline"])
     .with_exec(["npx", "playwright", "install", "chromium"])
   )
   return await container.with_exec(["npm", "run", "test:e2e"]).stdout()
