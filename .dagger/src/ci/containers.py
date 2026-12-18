@@ -3,7 +3,7 @@ from dagger import dag
 
 from .constants import (
   JAVA_25_IMAGE,
-  NODE_24_IMAGE,
+  NODE_26_IMAGE,
   PLAYWRIGHT_IMAGE,
   POSTGRES_IMAGE,
   POSTGRES_PORT,
@@ -32,7 +32,7 @@ def build_node_container(source: dagger.Directory) -> dagger.Container:
   npm_cache = dag.cache_volume("npm-cache")
   return (
     dag.container()
-    .from_(NODE_24_IMAGE)
+    .from_(NODE_26_IMAGE)
     .with_mounted_cache("/root/.npm", npm_cache)
     .with_mounted_directory(
         "/app",

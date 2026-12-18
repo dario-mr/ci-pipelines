@@ -4,12 +4,12 @@ inputs:
   version:
     description: Dagger CLI version to install
     required: false
-    default: "0.21.9"
+    default: "0.21.12"
 
 runs:
   using: composite
   steps:
     - name: Install Dagger CLI
-      uses: dagger/dagger-for-github@v8.4.0
+      uses: dagger/dagger-for-github@v8.4.1
       with:
         version: ${{ inputs.version }}
